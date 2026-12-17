@@ -1,0 +1,7 @@
+App_Data/
+bin/
+obj/
+deploy/
+publish/
+deploy.credentials.ps1
+wwwroot/

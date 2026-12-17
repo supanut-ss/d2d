@@ -13,6 +13,15 @@ export default defineConfig({
         target: "http://127.0.0.1:5087",
         rewrite: (path) => path.replace(/^\/matchdesk/, ""),
       },
+      // API shares the page's path: only writes and GET-by-id go to the API, the page itself stays with vite
+      "/party-expenses/": {
+        target: "http://127.0.0.1:5088",
+        rewrite: (path) => path.replace(/^\/party-expenses/, ""),
+        bypass: (req) => {
+          const api = req.method !== "GET" || /^\/party-expenses\/([0-9a-f-]{32,36}|list)(\?|$)/i.test(req.url);
+          if (!api) return req.url;
+        },
+      },
     },
   },
   build: {
@@ -31,6 +40,7 @@ export default defineConfig({
         joddaily: resolve(projectRoot, "joddaily.html"),
         drinkLedger: resolve(projectRoot, "drink-ledger.html"),
         whopay: resolve(projectRoot, "whopay/index.html"),
+        partyExpenses: resolve(projectRoot, "party-expenses/index.html"),
       },
     },
   },

@@ -1,0 +1,3 @@
+{"version":"0.0.1","configurations":[
+{"name":"party-api","runtimeExecutable":"dotnet","runtimeArgs":["run","--project","party-expenses-api","--urls","http://127.0.0.1:5088"],"port":5088,"autoPort":false},
+{"name":"vite","runtimeExecutable":"npm","runtimeArgs":["run","dev"],"port":5173}]}
